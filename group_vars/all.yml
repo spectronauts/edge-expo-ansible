@@ -6,6 +6,12 @@ palette_project_name: ""
 palette_use_fips: false
 palette_vip_skip: false
 
+# Edge host name written into stylus.site.hostName in the rendered user-data.
+#   ""            -> field omitted; stylus auto-generates a hostname (default)
+#   use_existing  -> render this box's current hostname (ansible_hostname)
+#   <any string>  -> use that literal hostname
+palette_hostname: ""
+
 palette_http_proxy: ""
 palette_https_proxy: ""
 palette_install_workdir: /opt/palette-agent
