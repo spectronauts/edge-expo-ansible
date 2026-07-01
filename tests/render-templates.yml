@@ -44,6 +44,7 @@
             rendered.stylus.site.paletteEndpoint
             == 'api.spectrocloud.com'
           - rendered.stylus.site.projectName == 'ci-min'
+          - rendered.stylus.site.hostName is not defined
           - rendered.stylus.externalRegistries is not defined
         fail_msg: >-
           Minimal render produced unexpected structure.
@@ -61,6 +62,10 @@
     palette_project_name: ci-full
     palette_vip_skip: true
     palette_disable_tui: false
+    # gather_facts is false here; ansible_hostname is supplied as a play var so
+    # the use_existing branch can be exercised without a real fact gather.
+    palette_hostname: use_existing
+    ansible_hostname: rendered-existing-host
     palette_external_registries:
       - name: my-registry
         endpoint: registry.example.com
@@ -98,6 +103,7 @@
           - rendered is mapping
           - rendered.stylus.disableTui is false
           - rendered.stylus.vip.skip is true
+          - rendered.stylus.site.hostName == 'rendered-existing-host'
           - rendered.stylus.site.customField == 'someValue'
           - rendered.stylus.site.nested.key == 'value'
           - rendered.stylus.site.nested.list == ['one', 'two']

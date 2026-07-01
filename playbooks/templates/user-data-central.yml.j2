@@ -7,6 +7,9 @@ stylus:
   site:
     edgeHostToken: {{ palette_registration_token | quote }}
     paletteEndpoint: {{ palette_endpoint_host | quote }}
+{% if palette_hostname | default('') | length > 0 %}
+    hostName: {{ (ansible_hostname if palette_hostname == 'use_existing' else palette_hostname) | quote }}
+{% endif %}
 {% if palette_project_name | default('') | length > 0 %}
     projectName: {{ palette_project_name | quote }}
 {% endif %}

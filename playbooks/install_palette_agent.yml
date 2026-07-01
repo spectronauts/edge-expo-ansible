@@ -111,6 +111,19 @@
           or trailing spaces).
       tags: [always]
 
+    - name: Validate hostname value when set
+      assert:
+        that:
+          - palette_hostname == (palette_hostname | trim)
+          - "' ' not in palette_hostname"
+        fail_msg: >-
+          palette_hostname must not contain spaces or surrounding
+          whitespace (got '{{ palette_hostname }}').
+      when:
+        - palette_hostname | default('') | length > 0
+        - palette_hostname != 'use_existing'
+      tags: [always]
+
     - name: Validate Palette endpoint
       assert:
         that:

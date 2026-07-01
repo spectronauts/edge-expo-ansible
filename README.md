@@ -112,6 +112,7 @@ Created by copying `group_vars/secrets.example.yml`. Gitignored.
 | `palette_project_name` | `""` | **Required.** Palette project name to register the host into. |
 | `palette_use_fips` | `false` | Use the FIPS installer variant and apply Rocky FIPS prep. |
 | `palette_vip_skip` | `false` | Skip VIP setup in the rendered user-data (Stylus `disableTui`/`vip` config). |
+| `palette_hostname` | `""` | Edge host name rendered into `stylus.site.hostName`. `""` omits the field so stylus auto-generates a hostname; `use_existing` renders this box's current hostname (`ansible_hostname`); any other string is used literally. |
 | `palette_install_workdir` | `/opt/palette-agent` | Where `user-data` and the installer script are written on the target. |
 | `palette_installer_checksum` | `""` | Optional `sha256:abc123...` checksum verified against the downloaded installer. Empty = skip verification. |
 | `palette_reboot_after_install` | `true` | Reboot after install. Recommended `true`; ignored on `ansible_connection: local`. |
